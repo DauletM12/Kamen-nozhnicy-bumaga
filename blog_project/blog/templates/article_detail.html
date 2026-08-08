@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ article.title }}</title>
+</head>
+<body>
+
+<h1>{{ article.title }}</h1>
+
+{% if article.image %}
+    <img src="{{ article.image.url }}" width="400">
+    <br><br>
+{% endif %}
+
+<p>{{ article.content }}</p>
+
+<hr>
+
+<p>
+    <strong>Author:</strong> {{ article.author }}
+</p>
+
+<p>
+    <strong>Category:</strong> {{ article.category }}
+</p>
+
+<p>
+    <strong>Tags:</strong>
+
+    {% for tag in article.tags.all %}
+
+    <span class="badge bg-primary">
+        {{ tag.name }}
+    </span>
+
+    {% empty %}
+
+    <span class="text-muted">
+        No tags
+    </span>
+
+    {% endfor %}
+</p>
+
+<p>
+    {{ article.created_at|date:"d.m.Y H:i" }}
+</p>
+
+<hr>
+
+<h2>Comments</h2>
+
+{% for comment in article.comments.all %}
+
+<p>
+    <strong>{{ comment.author }}</strong><br>
+    {{ comment.text }}
+</p>
+
+<hr>
+
+{% empty %}
+
+<p>No comments yet.</p>
+
+{% endfor %}
+
+<h3>Add Comment</h3>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Add Comment
+    </button>
+
+</form>
+
+<br>
+
+<a href="/">Back</a>
+
+</body>
+</html>
